@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 """tests for layer 4 — being"""
 
+import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
-SCRIPT = Path(__file__).parent / "being.py"
-STATE = Path(__file__).parent / "being.json"
+# The tests run a copy in a temporary folder, because being.py keeps its data
+# beside itself and each test starts by deleting that data.
+TMP = tempfile.TemporaryDirectory()
+SCRIPT = Path(shutil.copy(Path(__file__).parent / "being.py", TMP.name))
+STATE = SCRIPT.parent / "being.json"
 
 
 def run(*args):

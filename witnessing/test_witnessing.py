@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """tests for witnessing — i see you, you see me, nobody else sees."""
 
+import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
-SCRIPT = Path(__file__).parent / "witnessing.py"
+# A copy in a temporary folder, so that no data beside witnessing.py can change the
+# result or be changed by it.
+TMP = tempfile.TemporaryDirectory()
+SCRIPT = Path(shutil.copy(Path(__file__).parent / "witnessing.py", TMP.name))
 
 
 def run(*args):
@@ -34,7 +39,10 @@ def test_wrong_secret_cant_open():
 def test_same_message_seals_differently():
     r1 = run("seal", "secret", "same message")
     r2 = run("seal", "secret", "same message")
-    assert r1.stdout.strip() != r2.stdout.strip()  # different nonce
+    nonce1, sealed1 = r1.stdout.strip().split(":")
+    nonce2, sealed2 = r2.stdout.strip().split(":")
+    assert nonce1 != nonce2
+    assert sealed1 != sealed2  # the nonce changes the seal, not only its label
 
 
 if __name__ == "__main__":

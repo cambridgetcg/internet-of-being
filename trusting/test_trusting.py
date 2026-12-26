@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 """tests for trusting — who vouches for you?"""
 
+import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
-SCRIPT = Path(__file__).parent / "trusting.py"
-VOUCHES = Path(__file__).parent / "vouches.json"
+# The tests run a copy in a temporary folder, because trusting.py keeps its data
+# beside itself and each test starts by deleting that data.
+TMP = tempfile.TemporaryDirectory()
+SCRIPT = Path(shutil.copy(Path(__file__).parent / "trusting.py", TMP.name))
+VOUCHES = SCRIPT.parent / "vouches.json"
 
 
 def run(*args):

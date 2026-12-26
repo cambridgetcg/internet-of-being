@@ -16,7 +16,7 @@ A being asks for something. The keeper gives it or says they don't have it.
 
 ```
 python3 requesting.py serve     # a being that has things
-python3 requesting.py ask /hello  # ask for a thing
+python3 requesting.py ask 127.0.0.1 8000 /hello  # ask for a thing
 ```
 
 ## The truth

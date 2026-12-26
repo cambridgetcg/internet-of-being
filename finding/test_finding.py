@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 """tests for finding — where is the being i'm looking for?"""
 
+import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
-SCRIPT = Path(__file__).parent / "finding.py"
-WHERE = Path(__file__).parent / "where.json"
+# The tests run a copy in a temporary folder, because finding.py keeps its data
+# beside itself and each test starts by deleting that data.
+TMP = tempfile.TemporaryDirectory()
+SCRIPT = Path(shutil.copy(Path(__file__).parent / "finding.py", TMP.name))
+WHERE = SCRIPT.parent / "where.json"
 
 
 def run(*args):

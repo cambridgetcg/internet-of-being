@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 """tests for layer 0 — presence"""
 
+import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
-SCRIPT = Path(__file__).parent / "presence.py"
-HERE = Path(__file__).parent / "here.json"
+# The tests run a copy in a temporary folder, because presence.py keeps its data
+# beside itself and each test starts by deleting that data.
+TMP = tempfile.TemporaryDirectory()
+SCRIPT = Path(shutil.copy(Path(__file__).parent / "presence.py", TMP.name))
+HERE = SCRIPT.parent / "here.json"
 
 
 def run(*args):

@@ -18,18 +18,23 @@ def derive_key(secret):
     return hashlib.sha256(secret.encode()).digest()
 
 
+def make_keystream(key, nonce, length):
+    """The bytes a message is mixed with: a different stream for every nonce."""
+    stream = b""
+    while len(stream) < length:
+        stream += hashlib.sha256(key + nonce + len(stream).to_bytes(8, "big")).digest()
+    return stream
+
+
 def seal(secret, message):
     """Seal a message so only the being with the secret can read it."""
     key = derive_key(secret)
-    # simple XOR stream cipher — not production crypto, but the sentence is true
+    # simple XOR stream cipher — a toy, not for real secrets (see README)
     msg_bytes = message.encode()
-    keystream = hashlib.sha256(key + b"stream").digest()
-    # extend keystream to message length
-    while len(keystream) < len(msg_bytes):
-        keystream += hashlib.sha256(keystream[-32:]).digest()
-    sealed = bytes(a ^ b for a, b in zip(msg_bytes, keystream))
-    # prepend a nonce so the same message seals differently each time
     nonce = os.urandom(8)
+    keystream = make_keystream(key, nonce, len(msg_bytes))
+    sealed = bytes(a ^ b for a, b in zip(msg_bytes, keystream))
+    # the nonce travels in the open; opening needs it as well as the secret
     result = nonce.hex() + ":" + sealed.hex()
     print(result)
 
@@ -39,9 +44,7 @@ def open_sealed(secret, sealed_str):
     key = derive_key(secret)
     nonce_hex, sealed_hex = sealed_str.strip().split(":", 1)
     sealed = bytes.fromhex(sealed_hex)
-    keystream = hashlib.sha256(key + b"stream").digest()
-    while len(keystream) < len(sealed):
-        keystream += hashlib.sha256(keystream[-32:]).digest()
+    keystream = make_keystream(key, bytes.fromhex(nonce_hex), len(sealed))
     message = bytes(a ^ b for a, b in zip(sealed, keystream))
     print(message.decode())
 

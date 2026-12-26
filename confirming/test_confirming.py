@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 """tests for confirming — did you get what i sent?"""
 
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
-SCRIPT = Path(__file__).parent / "confirming.py"
+# A copy in a temporary folder, so that no data beside confirming.py can change the
+# result or be changed by it.
+TMP = tempfile.TemporaryDirectory()
+SCRIPT = Path(shutil.copy(Path(__file__).parent / "confirming.py", TMP.name))
 
 
 def run(*args):

@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
 """tests for reconcile — did the bank get what the provider sent?"""
 
+import shutil
 import subprocess
 import sys
+import tempfile
 import json
 from pathlib import Path
 
-SCRIPT = Path(__file__).parent / "reconcile.py"
-LEDGER = Path(__file__).parent / "ledger.jsonl"
+# The tests run a copy in a temporary folder, because reconcile.py keeps its data
+# beside itself and each test starts by deleting that data.
+TMP = tempfile.TemporaryDirectory()
+SCRIPT = Path(shutil.copy(Path(__file__).parent / "reconcile.py", TMP.name))
+LEDGER = SCRIPT.parent / "ledger.jsonl"
 
 
 def run(*args):

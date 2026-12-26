@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 """tests for paying — i give you this, you give me that."""
 
+import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
-SCRIPT = Path(__file__).parent / "paying.py"
-BAL = Path(__file__).parent / "balances.json"
+# The tests run a copy in a temporary folder, because paying.py keeps its data
+# beside itself and each test starts by deleting that data.
+TMP = tempfile.TemporaryDirectory()
+SCRIPT = Path(shutil.copy(Path(__file__).parent / "paying.py", TMP.name))
+BAL = SCRIPT.parent / "balances.json"
 
 
 def run(*args):

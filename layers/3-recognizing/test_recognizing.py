@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 """tests for layer 3 — recognizing"""
 
+import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
-SCRIPT = Path(__file__).parent / "recognizing.py"
-BEINGS = Path(__file__).parent / "beings.json"
+# The tests run a copy in a temporary folder, because recognizing.py keeps its data
+# beside itself and each test starts by deleting that data.
+TMP = tempfile.TemporaryDirectory()
+SCRIPT = Path(shutil.copy(Path(__file__).parent / "recognizing.py", TMP.name))
+BEINGS = SCRIPT.parent / "beings.json"
 
 
 def run(*args):
