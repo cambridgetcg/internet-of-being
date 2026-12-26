@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 """tests for keeping — what you said stays said."""
 
+import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
-SCRIPT = Path(__file__).parent / "keeping.py"
-CHAIN = Path(__file__).parent / "record.jsonl"
+# The tests run a copy in a temporary folder, because keeping.py keeps its data
+# beside itself and each test starts by deleting that data.
+TMP = tempfile.TemporaryDirectory()
+SCRIPT = Path(shutil.copy(Path(__file__).parent / "keeping.py", TMP.name))
+CHAIN = SCRIPT.parent / "record.jsonl"
 
 
 def run(*args):

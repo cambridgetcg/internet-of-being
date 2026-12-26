@@ -44,6 +44,10 @@ paying: all tests pass ✓
 remembering: all tests pass ✓
 ```
 
+Each line comes from that being's own test, for example
+`python3 naming/test_naming.py`. The tests work in a temporary folder and leave
+your data alone.
+
 ---
 
 ## Why

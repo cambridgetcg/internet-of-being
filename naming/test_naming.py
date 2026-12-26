@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 """tests for naming — this name points at that being."""
 
+import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
-SCRIPT = Path(__file__).parent / "naming.py"
-KEEPER = Path(__file__).parent / "names.json"
+# The tests run a copy in a temporary folder, because naming.py keeps its data
+# beside itself and each test starts by deleting that data.
+TMP = tempfile.TemporaryDirectory()
+SCRIPT = Path(shutil.copy(Path(__file__).parent / "naming.py", TMP.name))
+KEEPER = SCRIPT.parent / "names.json"
 
 
 def run(*args):
@@ -28,8 +33,8 @@ def test_ask_unknown():
     KEEPER.unlink(missing_ok=True)
     run("declare", "bob", "5.6.7.8")
     r = run("ask", "nobody")
-    assert r.returncode == 0
-    assert "i don't know nobody" in r.stderr
+    assert r.returncode == 1
+    assert "nobody knows where nobody is" in r.stderr
 
 
 def test_overwrite():

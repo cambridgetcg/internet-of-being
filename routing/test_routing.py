@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 """tests for routing — i know a road to there."""
 
+import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
-SCRIPT = Path(__file__).parent / "routing.py"
-ROADS = Path(__file__).parent / "roads.json"
+# The tests run a copy in a temporary folder, because routing.py keeps its data
+# beside itself and each test starts by deleting that data.
+TMP = tempfile.TemporaryDirectory()
+SCRIPT = Path(shutil.copy(Path(__file__).parent / "routing.py", TMP.name))
+ROADS = SCRIPT.parent / "roads.json"
 
 
 def run(*args):
