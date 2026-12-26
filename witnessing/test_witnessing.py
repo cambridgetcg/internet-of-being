@@ -34,7 +34,10 @@ def test_wrong_secret_cant_open():
 def test_same_message_seals_differently():
     r1 = run("seal", "secret", "same message")
     r2 = run("seal", "secret", "same message")
-    assert r1.stdout.strip() != r2.stdout.strip()  # different nonce
+    nonce1, sealed1 = r1.stdout.strip().split(":")
+    nonce2, sealed2 = r2.stdout.strip().split(":")
+    assert nonce1 != nonce2
+    assert sealed1 != sealed2  # the nonce changes the seal, not only its label
 
 
 if __name__ == "__main__":

@@ -11,7 +11,12 @@ me, nobody else sees.
 
 Two beings share a secret. Messages are sealed with the secret. Only
 the being who holds the secret can unseal them. Anyone watching sees
-noise.
+noise. A fresh nonce goes into each seal, so the same words never look the
+same twice.
+
+This is a toy, for showing the sentence. It can't tell when a sealed message
+has been altered, and the secret is not stretched, so a short one can be
+guessed. Don't seal real secrets with it.
 
 ## Run it
 
