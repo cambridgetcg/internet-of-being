@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """tests for witnessing — i see you, you see me, nobody else sees."""
 
+import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
-SCRIPT = Path(__file__).parent / "witnessing.py"
+# A copy in a temporary folder, so that no data beside witnessing.py can change the
+# result or be changed by it.
+TMP = tempfile.TemporaryDirectory()
+SCRIPT = Path(shutil.copy(Path(__file__).parent / "witnessing.py", TMP.name))
 
 
 def run(*args):
