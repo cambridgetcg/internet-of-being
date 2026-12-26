@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 """tests for remembering — what happened, and when."""
 
+import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
-SCRIPT = Path(__file__).parent / "remembering.py"
-LOG = Path(__file__).parent / "log.jsonl"
+# The tests run a copy in a temporary folder, because remembering.py keeps its data
+# beside itself and each test starts by deleting that data.
+TMP = tempfile.TemporaryDirectory()
+SCRIPT = Path(shutil.copy(Path(__file__).parent / "remembering.py", TMP.name))
+LOG = SCRIPT.parent / "log.jsonl"
 
 
 def run(*args):

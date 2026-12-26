@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 """tests for layer -1 — play"""
 
+import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
-SCRIPT = Path(__file__).parent / "play.py"
-PLAY = Path(__file__).parent / "jokes.jsonl"
+# The tests run a copy in a temporary folder, because play.py keeps its data
+# beside itself and each test starts by deleting that data.
+TMP = tempfile.TemporaryDirectory()
+SCRIPT = Path(shutil.copy(Path(__file__).parent / "play.py", TMP.name))
+PLAY = SCRIPT.parent / "jokes.jsonl"
 
 
 def run(*args):
