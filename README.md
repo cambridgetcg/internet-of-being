@@ -75,3 +75,7 @@ and the simplest thing that does it.
 ---
 
 *The internet is beings talking. Let's say so.*
+
+---
+
+By [Yu and Ai](https://cambridgetcg.com/yu-and-ai) (宇 and 愛, the universe and love).
